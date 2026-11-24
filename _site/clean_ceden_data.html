@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Clean CEDEN data – Surface Water Ambient Monitoring Program - California Stream Condition Index Calculation</title>
+<title>Clean CEDEN data – California Stream Condition Index Calculation SOP</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -121,7 +121,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Surface Water Ambient Monitoring Program - California Stream Condition Index Calculation</span>
+    <span class="navbar-title">California Stream Condition Index Calculation SOP</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -135,9 +135,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <span class="nav-link">
-<span class="menu-text">about.qmd</span>
-    </span>
+    <a class="nav-link active" href="./clean_ceden_data.html" aria-current="page"> 
+<span class="menu-text">Clean CEDEN data</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./calculate_csci.html"> 
+<span class="menu-text">Calculate CSCI</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -156,6 +159,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#install-packages-and-load-libraries" id="toc-install-packages-and-load-libraries" class="nav-link active" data-scroll-target="#install-packages-and-load-libraries">Install packages and load libraries</a></li>
+  <li><a href="#set-your-working-directory" id="toc-set-your-working-directory" class="nav-link" data-scroll-target="#set-your-working-directory">Set your Working Directory</a></li>
+  <li><a href="#load-data" id="toc-load-data" class="nav-link" data-scroll-target="#load-data">Load data</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/clean_ceden_data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/clean_ceden_data.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -182,9 +187,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>In this case study, the bugs data from CEDEN is in a tsv file named “Olympic_Taxa.tsv”, and the stations data is in a csv named “Olympic_Stations.csv”</p>
-<p>#Set your Working Directory</p>
-<p>setwd(“C:/Users/FILE PATH”)</p>
-<p>#NOTE: File path should lead to the “R working” subfolder located in the “Olympic_CSCI_Calc” folder</p>
 <section id="install-packages-and-load-libraries" class="level3">
 <h3 class="anchored" data-anchor-id="install-packages-and-load-libraries">Install packages and load libraries</h3>
 <div class="cell">
@@ -202,6 +204,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 ✖ dplyr::lag()    masks stats::lag()
 ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
 </div>
+</div>
+</section>
+<section id="set-your-working-directory" class="level3">
+<h3 class="anchored" data-anchor-id="set-your-working-directory">Set your Working Directory</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="load-data" class="level3">
+<h3 class="anchored" data-anchor-id="load-data">Load data</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs = read_tsv("Olympic_Taxa.tsv")</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># stations = read_csv("Olympic_Stations.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 

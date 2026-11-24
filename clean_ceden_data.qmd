@@ -6,14 +6,20 @@ editor: visual
 
 In this case study, the bugs data from CEDEN is in a tsv file named “Olympic_Taxa.tsv”, and the stations data is in a csv named “Olympic_Stations.csv”
 
-#Set your Working Directory 
-
-setwd("C:/Users/FILE PATH")  
-
-#NOTE: File path should lead to the “R working” subfolder located in the “Olympic_CSCI_Calc” folder 
-
 ### Install packages and load libraries
 ```{r}
 #install.packages("tidyverse")
 library(tidyverse)
 ```
+
+### Set your Working Directory
+```{r}
+#setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")
+```
+
+### Load data
+```{r}
+# bugs = read_tsv("Olympic_Taxa.tsv")
+# stations = read_csv("Olympic_Stations.csv")
+```
+

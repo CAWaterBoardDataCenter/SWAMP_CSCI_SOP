@@ -11,7 +11,7 @@ Your cleaned data files should be saved in the "R working" folder and named as f
 1. bugs: “Olympic_Taxa_cleaned.csv”
 2. stations “Olympic_Stations.csv”
 
-# Install packages and load libraries
+### Install packages and load libraries
 ```{r}
 #install.packages("devtools") #Install devtools from CRAN 
 library(devtools)
@@ -27,7 +27,7 @@ library(CSCI)
 library(tidyverse)
 ```
 
-# Set your Working Directory 
+### Set your Working Directory 
 ```{r}
 #setwd("C:/Users/FILE PATH/Olympic_CSCI_Calc/R working/data")  
 # for folks editing the qmd, need to run this step in the console individually using your own file path

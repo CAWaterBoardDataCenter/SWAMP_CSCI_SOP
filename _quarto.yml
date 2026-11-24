@@ -3,7 +3,7 @@ project:
 
 website:
   page-navigation: true
-  title: "Surface Water Ambient Monitoring Program - California Stream Condition Index Calculation"
+  title: "California Stream Condition Index Calculation SOP"
   site-url: "https://cawaterboarddatacenter.github.io/SWAMP_CSCI_SOP/" 
   repo-url: https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP
   repo-actions: [edit, source, issue]
@@ -11,7 +11,10 @@ website:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - href: clean_ceden_data.qmd
+        text: Clean CEDEN data
+      - href: calculate_csci.qmd
+        text: Calculate CSCI
 
 format:
   html:
