@@ -1,0 +1,43 @@
+---
+title: "Calculate the CSCI in R"
+---
+
+*Exploring and visualizing data associated with a case study comparing healthy vs impaired sections of Washeshu Creek related to a sediment TMDL*
+
+After preparing the stations and bugs input files, you can calculate CSCI scores in R using the CSCI package. The package automates the entire scoring process: it uses station predictor data to estimate biological expectations with random forest models, calculates biological metrics and endpoints from the bugs data, and compares observed results to expected conditions using a reference distribution. These steps are largely automated to reduce the amount of work required from the user. 
+
+Your cleaned data files should be saved in the "R working" folder and named as follows:
+
+1. bugs: “Olympic_Taxa_cleaned.csv”
+2. stations “Olympic_Stations.csv”
+
+# Install packages and load libraries
+```{r}
+#install.packages("devtools") #Install devtools from CRAN 
+library(devtools)
+
+#install_github("SCCWRP/BMIMetrics")
+# OR install.packages ("SCCWRP/BMIMetrics")
+library(BMIMetrics)
+
+#install_github("SCCWRP/CSCI")
+#OR install.packages ("SCCWRP/CSCI") 
+
+library(CSCI) 
+library(tidyverse)
+```
+
+# Set your Working Directory 
+```{r}
+#setwd("C:/Users/FILE PATH/Olympic_CSCI_Calc/R working/data")  
+# for folks editing the qmd, need to run this step in the console individually using your own file path
+```
+
+### Read cleaned csv file
+```{r}
+# keeping this step separate if you have already completed the above steps and want to start from this point
+bugs.df = read_csv("Olympic_Taxa_formatted.csv")
+# look at the file header to make sure it read in correctly
+head(bugs.df)
+```
+
