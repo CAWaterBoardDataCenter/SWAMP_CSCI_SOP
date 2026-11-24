@@ -4,7 +4,7 @@ project:
 website:
   page-navigation: true
   title: "Surface Water Ambient Monitoring Program - California Stream Condition Index Calculation"
-  site-url: "https://cawaterboarddatacenter.github.io/csci-calculation-sop/" 
+  site-url: "https://cawaterboarddatacenter.github.io/SWAMP_CSCI_SOP/" 
   repo-url: https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP
   repo-actions: [edit, source, issue]
   navbar:
