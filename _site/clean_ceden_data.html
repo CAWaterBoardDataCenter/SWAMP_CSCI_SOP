@@ -158,9 +158,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#install-packages-and-load-libraries" id="toc-install-packages-and-load-libraries" class="nav-link active" data-scroll-target="#install-packages-and-load-libraries">Install packages and load libraries</a></li>
-  <li><a href="#set-your-working-directory" id="toc-set-your-working-directory" class="nav-link" data-scroll-target="#set-your-working-directory">Set your Working Directory</a></li>
+  <li><a href="#install-packages" id="toc-install-packages" class="nav-link active" data-scroll-target="#install-packages">Install packages</a></li>
+  <li><a href="#load-libraries" id="toc-load-libraries" class="nav-link" data-scroll-target="#load-libraries">Load libraries</a></li>
+  <li><a href="#set-your-working-directory" id="toc-set-your-working-directory" class="nav-link" data-scroll-target="#set-your-working-directory">Set your working directory</a></li>
   <li><a href="#load-data" id="toc-load-data" class="nav-link" data-scroll-target="#load-data">Load data</a></li>
+  <li><a href="#cleaning-data-with-bad-or-missing-life-stage-codes" id="toc-cleaning-data-with-bad-or-missing-life-stage-codes" class="nav-link" data-scroll-target="#cleaning-data-with-bad-or-missing-life-stage-codes">Cleaning Data with Bad or Missing Life Stage Codes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/clean_ceden_data.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/clean_ceden_data.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -186,38 +188,72 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p>Complete this section if you downloaded BMI data from CEDEN, as CEDEN data require additional cleaning and formatting before analysis. Skip this section if you downloaded BMI data from the SWAMP Data Warehouse.</p>
 <p>In this case study, the bugs data from CEDEN is in a tsv file named “Olympic_Taxa.tsv”, and the stations data is in a csv named “Olympic_Stations.csv”</p>
-<section id="install-packages-and-load-libraries" class="level3">
-<h3 class="anchored" data-anchor-id="install-packages-and-load-libraries">Install packages and load libraries</h3>
+<section id="install-packages" class="level3">
+<h3 class="anchored" data-anchor-id="install-packages">Install packages</h3>
+<p>We will use the tidyverse library to clean the data. Install it using the code below if you don’t have it installed on your machine. If you have it installed, skip this step and proceed to load the tidyverse library.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#install.packages("tidyverse")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stderr">
-<pre><code>── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
-✔ dplyr     1.2.1     ✔ readr     2.2.0
-✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
-✔ lubridate 1.9.5     ✔ tidyr     1.3.2
-✔ purrr     1.2.2     
-── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
-✖ dplyr::filter() masks stats::filter()
-✖ dplyr::lag()    masks stats::lag()
-ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="load-libraries" class="level3">
+<h3 class="anchored" data-anchor-id="load-libraries">Load libraries</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="set-your-working-directory" class="level3">
-<h3 class="anchored" data-anchor-id="set-your-working-directory">Set your Working Directory</h3>
+<h3 class="anchored" data-anchor-id="set-your-working-directory">Set your working directory</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="load-data" class="level3">
 <h3 class="anchored" data-anchor-id="load-data">Load data</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs = read_tsv("Olympic_Taxa.tsv")</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># stations = read_csv("Olympic_Stations.csv")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>bugs <span class="ot">=</span> <span class="fu">read_tsv</span>(<span class="st">"Olympic_Taxa.tsv"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>stations <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"Olympic_Stations.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+</section>
+<section id="cleaning-data-with-bad-or-missing-life-stage-codes" class="level3">
+<h3 class="anchored" data-anchor-id="cleaning-data-with-bad-or-missing-life-stage-codes">Cleaning Data with Bad or Missing Life Stage Codes</h3>
+<p>The cleanData() function can help address errors caused by missing or incorrect life stage codes.</p>
+<p>If your data are missing life stage codes, or contain values that do not match acceptable values in SWAMP, we recommend the following assumptions:</p>
+<p>All non-insects are X</p>
+<p>All Hydraenidae and Hydrophilidae are A</p>
+<p>All other insects are L</p>
+<p>To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:</p>
+<p>bugs2 &lt;- cleanData(bugs.df)</p>
+<p>Although bad or missing life stage codes can be changed automatically, it may still be useful to know which records were incorrect. This information can be viewed two ways:</p>
+<ol type="1">
+<li><p>The cleanData() function by default returns the original input data with the addition of a new column called fixedLifeStageCode. This column is a T/F vector indicating which rows were corrected</p></li>
+<li><p>The cleanData() function can be run using the msgs=T argument</p></li>
+</ol>
+<p>bugs2 &lt;- cleanData(bugs.df, msgs=T)</p>
+<p>bugs2$data</p>
+<p>bugs2$msg</p>
+<p>This function will return a list object with two elements, where the first element data is the original data frame with the fixedLifeStageCode column and the second element msg is a string of messages indicating which rows had bad or missing life stage codes and which values were replaced.</p>
+<p>Because this function deletes unrecognized taxa names, we strongly recommend reviewing the cleaned data for accuracy.</p>
+<p>For the Olympic Valley data, there are several issues that need to be addressed before calculating CSCI.</p>
+<p>Because the cleanData function did not completely fix the issues with LifeStageCode, we will use the SWAMP Vocabulary lookup list for BMI taxonomy that has FinalID-LifeStageCode combinations that the CSCI function will recognize. We will then join the LifeStageCode data in R that corresponds with each FinalID in the bugs2 data file.</p>
+<p>First, we will need to install the package tidyverse and load its library:</p>
+<p>install.packages(“tidyverse”)</p>
+<p>library(tidyverse)</p>
+<p>To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory.</p>
+<p>Load the lookup list into R and keep only the columns we need:</p>
+<p>lookuplist = read.csv(“bmi_lifestage_lookup_list.csv”) %&gt;%</p>
+<p>select(FinalID:LifeStageCode)</p>
+<p>We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe.</p>
+<p>bugs2 = bugs2 %&gt;%</p>
+<p>filter(FinalID != “Paramerina”) %&gt;% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it</p>
+<p>select(-LifeStageCode) %&gt;% # remove the LifeStageCode</p>
+<p>left_join(lookuplist %&gt;% # join the lookuplist life stage code data</p>
+<p>select(FinalID, LifeStageCode), # keep only the columns we need</p>
+<p>multiple = “first”) # since there are multiple LifeStageCodes that match with each FinalID, we use this to indicate we want the first LifeStageCode identified</p>
+<p>Use the CSCI() function to calculate scores from the bugs and stations data:</p>
+<p>project = “Olympic_Valley_Project”</p>
+<p>report &lt;- CSCI(bugs=bugs.df, stations=stations.df)</p>
 
 
 </section>

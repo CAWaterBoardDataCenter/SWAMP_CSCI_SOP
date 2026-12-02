@@ -11,33 +11,37 @@ Your cleaned data files should be saved in the "R working" folder and named as f
 1. bugs: “Olympic_Taxa_cleaned.csv”
 2. stations “Olympic_Stations.csv”
 
-### Install packages and load libraries
+### Load libraries
 ```{r}
-#install.packages("devtools") #Install devtools from CRAN 
+#| message: false 
 library(devtools)
-
-#install_github("SCCWRP/BMIMetrics")
-# OR install.packages ("SCCWRP/BMIMetrics")
 library(BMIMetrics)
-
-#install_github("SCCWRP/CSCI")
-#OR install.packages ("SCCWRP/CSCI") 
-
 library(CSCI) 
 library(tidyverse)
 ```
 
-### Set your Working Directory 
+### Set your working directory
 ```{r}
-#setwd("C:/Users/FILE PATH/Olympic_CSCI_Calc/R working/data")  
-# for folks editing the qmd, need to run this step in the console individually using your own file path
+#| eval: false
+
+setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")  
 ```
 
-### Read cleaned csv file
 ```{r}
-# keeping this step separate if you have already completed the above steps and want to start from this point
+#| include: false
+# this is code that will not show up on the website but will execute to get to the proper working directory for the code writer.
+
+bugs.df = read_csv("data/Olympic_Taxa_formatted.csv")
+```
+
+### Load cleaned csv file
+```{r}
+#| eval: false
 bugs.df = read_csv("Olympic_Taxa_formatted.csv")
-# look at the file header to make sure it read in correctly
+```
+
+### Look at the file header to make sure it read in correctly
+```{r}
 head(bugs.df)
 ```
 

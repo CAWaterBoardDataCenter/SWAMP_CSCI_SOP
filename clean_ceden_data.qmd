@@ -4,22 +4,126 @@ format: html
 editor: visual
 ---
 
+Complete this section if you downloaded BMI data from CEDEN, as CEDEN data require additional cleaning and formatting before analysis. Skip this section if you downloaded BMI data from the SWAMP Data Warehouse. 
+
 In this case study, the bugs data from CEDEN is in a tsv file named “Olympic_Taxa.tsv”, and the stations data is in a csv named “Olympic_Stations.csv”
 
-### Install packages and load libraries
+### Install packages
+
+We will use the tidyverse library to clean the data. The other packages are for cleaning the input data and calculating the CSCI score. 
+
 ```{r}
-#install.packages("tidyverse")
+#| eval: false
+install.packages("tidyverse")
+
+install.packages("devtools") #Install devtools from CRAN 
+
+install_github("SCCWRP/BMIMetrics")
+# OR:
+install.packages ("SCCWRP/BMIMetrics")
+
+install_github("SCCWRP/CSCI")
+# OR:
+install.packages ("SCCWRP/CSCI") 
+```
+
+### Load libraries
+```{r}
+#| message: false # this chunk stops all the messages that R shows after loading a library in the rendered chunk
+library(devtools)
+library(BMIMetrics)
+library(CSCI) 
 library(tidyverse)
 ```
 
-### Set your Working Directory
+### Set your working directory
 ```{r}
-#setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")
+#| eval: false
+
+setwd("C:/Users/...FILE PATH.../Olympic_CSCI_Calc/R working/data")
+```
+
+```{r}
+#| include: false
+# this is code that will not show up on the website but will execute to get to the proper working directory for the code writer.
+
+bugs = read_tsv("data/Olympic_Taxa.tsv")
+stations = read_csv("data/Olympic_Stations.csv")
 ```
 
 ### Load data
 ```{r}
-# bugs = read_tsv("Olympic_Taxa.tsv")
-# stations = read_csv("Olympic_Stations.csv")
+#| eval: false
+bugs = read_tsv("Olympic_Taxa.tsv")
+stations = read_csv("Olympic_Stations.csv")
 ```
 
+### Cleaning Data with Bad or Missing Life Stage Codes
+
+For the Olympic Valley data, there are several issues that need to be addressed before calculating CSCI. First, we will review the general procedures for cleaning CEDEN data. Then, we will do additional steps to prepare the Olympic Valley data for CSCI calculation, because it requires a bit of additional cleaning.
+
+#### cleanData() function
+
+In general, the cleanData() function can help address errors caused by missing or incorrect life stage codes.  
+
+If your data are missing life stage codes, or contain values that do not match acceptable values in SWAMP, we recommend the following assumptions:  
+
+* All non-insects are X  
+* All Hydraenidae and Hydrophilidae are A  
+* All other insects are L  
+
+To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:  
+
+```{r}
+# bugs <- cleanData(bugs)  
+```
+
+Although bad or missing life stage codes can be changed automatically, it may still be useful to know which records were incorrect. This information can be viewed two ways:  
+
+1. The cleanData() function by default returns the original input data with the addition of a new column called fixedLifeStageCode. This column is a T/F vector indicating which rows were corrected 
+
+ 2. The cleanData() function can be run using the msgs=T argument 
+
+```{r}
+# bugs <- cleanData(bugs, msgs=T)  
+# 
+# bugs$data 
+# 
+# bugs$msg  
+```
+
+This function will return a list object with two elements, where the first element data is the original data frame with the fixedLifeStageCode column and the second element msg is a string of messages indicating which rows had bad or missing life stage codes and which values were replaced.  
+
+Because this function deletes unrecognized taxa names, we strongly recommend reviewing the cleaned data for accuracy. 
+
+#### Using SWAMP vocabulary lookup lists to clean LifeStageCode
+
+Because the cleanData function did not completely fix the issues with LifeStageCode for the Olympic Valley data, we will use the SWAMP Vocabulary lookup list for BMI taxonomy that has FinalID-LifeStageCode combinations that the CSCI function will recognize. We will then join the LifeStageCode data in R that corresponds with each FinalID in the bugs data file.
+
+To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory. 
+
+Load the lookup list into R and keep only the columns we need: 
+
+lookuplist = read.csv("bmi_lifestage_lookup_list.csv") %>% 
+
+  select(FinalID:LifeStageCode) 
+
+We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe. 
+
+bugs2 = bugs2 %>% 
+
+filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it 
+
+select(-LifeStageCode) %>% # remove the LifeStageCode  
+
+left_join(lookuplist %>%  # join the lookuplist life stage code data 
+
+select(FinalID, LifeStageCode), # keep only the columns we need 
+
+multiple = "first") # since there are multiple LifeStageCodes that match with each FinalID, we use this to indicate we want the first LifeStageCode identified 
+
+Use the CSCI() function to calculate scores from the bugs and stations data: 
+
+project = "Olympic_Valley_Project" 
+
+report <- CSCI(bugs=bugs.df, stations=stations.df) 
