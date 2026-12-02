@@ -58,6 +58,20 @@ bugs = read_tsv("Olympic_Taxa.tsv")
 stations = read_csv("Olympic_Stations.csv")
 ```
 
+### Clean data
+```{r}
+# Olympic_Taxa_Formatted = bugs %>%
+#   # rename columns to be compatible with CSCI package
+#   dplyr::rename(Distinct = DISTINCTORGANISM, LifeStageCode = LIFESTAGENAME, StationCode = STATIONCODE, FinalID = FINALID, BAResult = BARESULT, Order = ORDERS) %>%
+#   # replace zeros in Distinct column with NAs
+#   mutate(Distinct = na_if(Distinct, 0)) %>%
+#   # create new column indicating if location is upstream or downstream
+#   mutate(Site = case_when(
+#     STATIONNAME == "Washeshu Cr, North Fork, below Silverado" ~ "Upstream",
+#     STATIONNAME == "Washeshu Cr, lower meadow" ~ "Downstream"
+#   ))
+```
+
 ### Cleaning Data with Bad or Missing Life Stage Codes
 
 For the Olympic Valley data, there are several issues that need to be addressed before calculating CSCI. First, we will review the general procedures for cleaning CEDEN data. Then, we will do additional steps to prepare the Olympic Valley data for CSCI calculation, because it requires a bit of additional cleaning.
@@ -72,7 +86,7 @@ If your data are missing life stage codes, or contain values that do not match a
 * All Hydraenidae and Hydrophilidae are A  
 * All other insects are L  
 
-To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:  
+To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:
 
 ```{r}
 # bugs <- cleanData(bugs)  
@@ -102,11 +116,23 @@ Because the cleanData function did not completely fix the issues with LifeStageC
 
 To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory. 
 
-Load the lookup list into R and keep only the columns we need: 
-
-lookuplist = read.csv("bmi_lifestage_lookup_list.csv") %>% 
-
-  select(FinalID:LifeStageCode) 
+```{r}
+#| eval: false
+# lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
+#   select(FinalID:LifeStageCode)
+# 
+# bugs = bugs %>%
+#   left_join(lookuplist)
+# 
+# # reorder Site factors so Upstream is shown first in graphs and tables
+# bugs.df$Site = factor(bugs.df$Site, levels = c("Upstream", "Downstream"))
+# 
+# #Load the lookup list into R and keep only the columns we need: 
+# 
+# lookuplist = read.csv("bmi_lifestage_lookup_list.csv") %>% 
+# 
+#   select(FinalID:LifeStageCode) 
+```
 
 We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe. 
 
