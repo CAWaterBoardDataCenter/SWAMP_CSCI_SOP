@@ -13,7 +13,6 @@ Your cleaned data files should be saved in the "R working" folder and named as f
 
 ### Load libraries
 ```{r}
-#| message: false 
 library(devtools)
 library(BMIMetrics)
 library(CSCI) 

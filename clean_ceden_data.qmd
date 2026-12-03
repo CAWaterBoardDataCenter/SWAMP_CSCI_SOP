@@ -30,7 +30,6 @@ install.packages ("SCCWRP/CSCI")
 ### Load libraries
 
 ```{r}
-#| message: false # this chunk stops all the messages that R shows after loading a library in the rendered chunk
 library(devtools)
 library(BMIMetrics)
 library(CSCI) 
