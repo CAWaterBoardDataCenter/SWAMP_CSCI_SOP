@@ -39,6 +39,8 @@ jobs:
           remotes::install_github("SCCWRP/BMIMetrics")
           remotes::install_github("SCCWRP/CSCI")
         shell: Rscript {0}
+        env:
+          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
