@@ -16,8 +16,6 @@ We will use the tidyverse library to clean the data. The other packages are for 
 #| eval: false
 install.packages("tidyverse")
 
-install.packages("devtools") #Install devtools from CRAN 
-
 install_github("SCCWRP/BMIMetrics")
 # OR:
 install.packages ("SCCWRP/BMIMetrics")
@@ -30,7 +28,6 @@ install.packages ("SCCWRP/CSCI")
 ### Load libraries
 
 ```{r}
-library(devtools)
 library(BMIMetrics)
 library(CSCI) 
 library(tidyverse)
