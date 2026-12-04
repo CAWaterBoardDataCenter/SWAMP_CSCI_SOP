@@ -92,7 +92,8 @@ If your data are missing life stage codes, or contain values that do not match a
 To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:
 
 ```{r}
-# bugs <- cleanData(bugs)  
+#| eval: false
+bugs <- cleanData(bugs)  
 ```
 
 Although bad or missing life stage codes can be changed automatically, it may still be useful to know which records were incorrect. This information can be viewed two ways:
@@ -102,11 +103,12 @@ Although bad or missing life stage codes can be changed automatically, it may st
 2.  The cleanData() function can be run using the msgs=T argument
 
 ```{r}
-# bugs <- cleanData(bugs, msgs=T)  
-# 
-# bugs$data 
-# 
-# bugs$msg  
+#| eval: false
+bugs <- cleanData(bugs, msgs=T)
+
+bugs$data
+
+bugs$msg
 ```
 
 This function will return a list object with two elements, where the first element data is the original data frame with the fixedLifeStageCode column and the second element msg is a string of messages indicating which rows had bad or missing life stage codes and which values were replaced.
