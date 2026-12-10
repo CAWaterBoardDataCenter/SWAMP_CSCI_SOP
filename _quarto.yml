@@ -15,6 +15,8 @@ website:
     contents:
       - href: index.qmd
         text: Home
+      - href: Introduction.qmd
+        text: Introduction
       - href: clean_ceden_data.qmd
         text: Clean CEDEN data
       - href: calculate_csci.qmd
