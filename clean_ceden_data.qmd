@@ -126,10 +126,19 @@ Because the cleanData function did not completely fix the issues with LifeStageC
 
 To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory.
 
+We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe.
+
 ```{r}
+#load lookuplist file
+lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
+  select(FinalID:LifeStageCode)
 
 bugs_cleaned = bugs_formatted %>%
-  left_join(lookuplist)
+filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
+select(-LifeStageCode) %>% # remove the LifeStageCode
+left_join(lookuplist %>% # join the lookuplist life stage code data
+  select(FinalID, LifeStageCode), # keep only the columns we need
+  multiple = "first") # since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified
 
 # check that life stage code was added correctly
 unique(bugs_cleaned$LifeStageCode)
@@ -137,21 +146,6 @@ unique(bugs_cleaned$LifeStageCode)
 # reorder Site factors so Upstream is shown first in graphs and tables
 bugs_cleaned$Site = factor(bugs_cleaned$Site, levels = c("Upstream", "Downstream"))
 
-```
-
-We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe.
-
-```{r}
-# load lookuplist file
-# lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
-#   select(FinalID:LifeStageCode)
-
-# bugs_cleaned = bugs_formatted %>%
-# filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
-# select(-LifeStageCode) %>% # remove the LifeStageCode
-# left_join(lookuplist %>% # join the lookuplist life stage code data
-#   select(FinalID, LifeStageCode), # keep only the columns we need
-#   multiple = "first") # since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified
 ```
 
 Use the CSCI() function to calculate scores from the bugs and stations data:
