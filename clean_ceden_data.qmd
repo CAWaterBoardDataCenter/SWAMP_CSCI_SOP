@@ -15,14 +15,17 @@ We will use the tidyverse library to clean the data. The other packages are for 
 ```{r}
 #| eval: false
 install.packages("tidyverse")
+# use devtools if downloading from github
+install.packages("devtools")
+library(devtools)
 
 install_github("SCCWRP/BMIMetrics")
 # OR:
-install.packages ("SCCWRP/BMIMetrics")
+install.packages("SCCWRP/BMIMetrics")
 
 install_github("SCCWRP/CSCI")
 # OR:
-install.packages ("SCCWRP/CSCI") 
+install.packages("SCCWRP/CSCI")
 ```
 
 ### Load libraries
@@ -60,16 +63,21 @@ stations = read_csv("Olympic_Stations.csv")
 ### Clean data
 
 ```{r}
-# Olympic_Taxa_Formatted = bugs %>%
-#   # rename columns to be compatible with CSCI package
-#   dplyr::rename(Distinct = DISTINCTORGANISM, LifeStageCode = LIFESTAGENAME, StationCode = STATIONCODE, FinalID = FINALID, BAResult = BARESULT, Order = ORDERS) %>%
-#   # replace zeros in Distinct column with NAs
-#   mutate(Distinct = na_if(Distinct, 0)) %>%
-#   # create new column indicating if location is upstream or downstream
-#   mutate(Site = case_when(
-#     STATIONNAME == "Washeshu Cr, North Fork, below Silverado" ~ "Upstream",
-#     STATIONNAME == "Washeshu Cr, lower meadow" ~ "Downstream"
-#   ))
+bugs_formatted = bugs %>%
+   # rename columns to be compatible with CSCI package
+   dplyr::rename(Distinct = DISTINCTORGANISM, LifeStageCode = LIFESTAGENAME, StationCode = STATIONCODE, FinalID = FINALID, BAResult = BARESULT, Order = ORDERS)  %>%
+   # replace zeros in Distinct column with NAs
+   mutate(Distinct = na_if(Distinct, 0)) %>%
+   # create new column indicating if location is upstream or downstream
+   mutate(Site = case_when(
+     STATIONNAME == "Washeshu Cr, North Fork, below Silverado" ~ "Upstream",
+     STATIONNAME == "Washeshu Cr, lower meadow" ~ "Downstream"
+   ))
+
+# check that columns were renamed correctly
+names(bugs_formatted)
+# check that Site column was populated correctly
+unique(bugs_formatted$Site)
 ```
 
 ### Cleaning Data with Bad or Missing Life Stage Codes
@@ -90,7 +98,7 @@ To automatically implement these assumptions on records that do not have accepta
 
 ```{r}
 #| eval: false
-bugs <- cleanData(bugs)  
+bugs_cleaned = cleanData(bugs_formatted)  
 ```
 
 Although bad or missing life stage codes can be changed automatically, it may still be useful to know which records were incorrect. This information can be viewed two ways:
@@ -119,36 +127,32 @@ Because the cleanData function did not completely fix the issues with LifeStageC
 To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory.
 
 ```{r}
-#| eval: false
-# lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
-#   select(FinalID:LifeStageCode)
-# 
-# bugs = bugs %>%
-#   left_join(lookuplist)
-# 
-# # reorder Site factors so Upstream is shown first in graphs and tables
-# bugs.df$Site = factor(bugs.df$Site, levels = c("Upstream", "Downstream"))
-# 
-# #Load the lookup list into R and keep only the columns we need: 
-# 
-# lookuplist = read.csv("bmi_lifestage_lookup_list.csv") %>% 
-# 
-#   select(FinalID:LifeStageCode) 
+
+bugs_cleaned = bugs_formatted %>%
+  left_join(lookuplist)
+
+# check that life stage code was added correctly
+unique(bugs_cleaned$LifeStageCode)
+
+# reorder Site factors so Upstream is shown first in graphs and tables
+bugs_cleaned$Site = factor(bugs_cleaned$Site, levels = c("Upstream", "Downstream"))
+
 ```
 
 We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe.
 
-bugs2 = bugs2 %\>%
+```{r}
+# load lookuplist file
+lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
+  select(FinalID:LifeStageCode)
 
-filter(FinalID != "Paramerina") %\>% \# this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
-
-select(-LifeStageCode) %\>% \# remove the LifeStageCode
-
-left_join(lookuplist %\>% \# join the lookuplist life stage code data
-
-select(FinalID, LifeStageCode), \# keep only the columns we need
-
-multiple = "first") \# since there are multiple LifeStageCodes that match with each FinalID, we use this to indicate we want the first LifeStageCode identified
+bugs_cleaned = bugs_formatted %>%
+filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
+select(-LifeStageCode) %>% # remove the LifeStageCode
+left_join(lookuplist %>% # join the lookuplist life stage code data
+  select(FinalID, LifeStageCode), # keep only the columns we need
+  multiple = "first") # since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified
+```
 
 Use the CSCI() function to calculate scores from the bugs and stations data:
 

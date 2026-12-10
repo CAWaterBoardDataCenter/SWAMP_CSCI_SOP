@@ -211,25 +211,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>We will use the tidyverse library to clean the data. The other packages are for cleaning the input data and calculating the CSCI score.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"tidyverse"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>) <span class="co">#Install devtools from CRAN </span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">install_github</span>(<span class="st">"SCCWRP/BMIMetrics"</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># OR:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span> (<span class="st">"SCCWRP/BMIMetrics"</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">install_github</span>(<span class="st">"SCCWRP/CSCI"</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># OR:</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span> (<span class="st">"SCCWRP/CSCI"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># use devtools if downloading from github</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(devtools)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">install_github</span>(<span class="st">"SCCWRP/BMIMetrics"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># OR:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"SCCWRP/BMIMetrics"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">install_github</span>(<span class="st">"SCCWRP/CSCI"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># OR:</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"SCCWRP/CSCI"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="load-libraries" class="level3">
 <h3 class="anchored" data-anchor-id="load-libraries">Load libraries</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(devtools)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BMIMetrics)</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CSCI) </span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BMIMetrics)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CSCI) </span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="set-your-working-directory" class="level3">
@@ -248,16 +248,68 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="clean-data" class="level3">
 <h3 class="anchored" data-anchor-id="clean-data">Clean data</h3>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Olympic_Taxa_Formatted = bugs %&gt;%</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   # rename columns to be compatible with CSCI package</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   dplyr::rename(Distinct = DISTINCTORGANISM, LifeStageCode = LIFESTAGENAME, StationCode = STATIONCODE, FinalID = FINALID, BAResult = BARESULT, Order = ORDERS) %&gt;%</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#   # replace zeros in Distinct column with NAs</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   mutate(Distinct = na_if(Distinct, 0)) %&gt;%</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   # create new column indicating if location is upstream or downstream</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   mutate(Site = case_when(</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#     STATIONNAME == "Washeshu Cr, North Fork, below Silverado" ~ "Upstream",</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#     STATIONNAME == "Washeshu Cr, lower meadow" ~ "Downstream"</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#   ))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>bugs_formatted <span class="ot">=</span> bugs <span class="sc">%&gt;%</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>   <span class="co"># rename columns to be compatible with CSCI package</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>   dplyr<span class="sc">::</span><span class="fu">rename</span>(<span class="at">Distinct =</span> DISTINCTORGANISM, <span class="at">LifeStageCode =</span> LIFESTAGENAME, <span class="at">StationCode =</span> STATIONCODE, <span class="at">FinalID =</span> FINALID, <span class="at">BAResult =</span> BARESULT, <span class="at">Order =</span> ORDERS)  <span class="sc">%&gt;%</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>   <span class="co"># replace zeros in Distinct column with NAs</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Distinct =</span> <span class="fu">na_if</span>(Distinct, <span class="dv">0</span>)) <span class="sc">%&gt;%</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>   <span class="co"># create new column indicating if location is upstream or downstream</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>   <span class="fu">mutate</span>(<span class="at">Site =</span> <span class="fu">case_when</span>(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>     STATIONNAME <span class="sc">==</span> <span class="st">"Washeshu Cr, North Fork, below Silverado"</span> <span class="sc">~</span> <span class="st">"Upstream"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>     STATIONNAME <span class="sc">==</span> <span class="st">"Washeshu Cr, lower meadow"</span> <span class="sc">~</span> <span class="st">"Downstream"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>   ))</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># check that columns were renamed correctly</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(bugs_formatted)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "PROGRAMNAME"                 "PARENTPROJECTNAME"          
+ [3] "PROJECTCODE"                 "PROJECTNAME"                
+ [5] "STATIONNAME"                 "StationCode"                
+ [7] "TARGETLATITUDE"              "TARGETLONGITUDE"            
+ [9] "DATUM"                       "GEOMETRYSHAPE"              
+[11] "SAMPLEDATE"                  "COLLECTIONTIME"             
+[13] "SAMPLINGAGENCY"              "PROTOCOLCODE"               
+[15] "LOCATIONCODE"                "HYDROMODLOC"                
+[17] "HYDROMOD"                    "COLLECTIONREPLICATE"        
+[19] "COLLECTIONMETHODNAME"        "SAMPLETYPE"                 
+[21] "PERSONNELCODE"               "SAMPLECOMMENTS"             
+[23] "BACOLLECTIONCOMMENTS"        "COLLECTIONDEVICENAME"       
+[25] "LABSAMPLEID"                 "FinalID"                    
+[27] "PHYLUM"                      "CLASS"                      
+[29] "Order"                       "FAMILY"                     
+[31] "GENUS"                       "SPECIES"                    
+[33] "LifeStageCode"               "Distinct"                   
+[35] "COUNTS"                      "BAResult"                   
+[37] "UNIT"                        "TAXONOMICQUALIFIER"         
+[39] "EXCLUDEDTAXA"                "COMMENTS"                   
+[41] "SIEVESIZE"                   "SIEVESIZEUNIT"              
+[43] "COLLECTIONDEPTH"             "UNITCOLLECTIONDEPTH"        
+[45] "GRABSIZE"                    "UNITGRABSIZE"               
+[47] "RESQUALCODE"                 "COMPLIANCECODE"             
+[49] "BENTHICRESULTROWID"          "SAMPLEID"                   
+[51] "EFFORTQACODE"                "BENTHICLABEFFORTCOMMENTS"   
+[53] "PERCENTSAMPLECOUNTED"        "TOTALGRIDS"                 
+[55] "GRIDSANALYZED"               "GRIDSVOLUMEANALYZED"        
+[57] "TARGETORGANISMCOUNT"         "ACTUALORGANISMCOUNT"        
+[59] "EXTRAORGANISMCOUNT"          "QCORGANISMCOUNT"            
+[61] "DISCARDEDORGANISMCOUNT"      "QACODE"                     
+[63] "ISQA"                        "BENTHICLABEFFORT_AGENCYCODE"
+[65] "PROGRAMCODE"                 "PARENTPROJECTCODE"          
+[67] "STATIONLUROWID"              "STATIONLUCODE"              
+[69] "STATIONLUNAME"               "LATITUDE"                   
+[71] "LONGITUDE"                   "COUNTY"                     
+[73] "COUNTY_FIPS"                 "REGIONAL_BOARD"             
+[75] "RB_NUMBER"                   "WATERBODY_TYPE"             
+[77] "WBT_NUMBER"                  "HUC8_NAME"                  
+[79] "HUC8_NUMBER"                 "HUC10_NAME"                 
+[81] "HUC10_NUMBER"                "HUC12_NAME"                 
+[83] "HUC12_NUMBER"                "Site"                       </code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># check that Site column was populated correctly</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unique</span>(bugs_formatted<span class="sc">$</span>Site)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] NA           "Downstream" "Upstream"  </code></pre>
+</div>
 </div>
 </section>
 <section id="cleaning-data-with-bad-or-missing-life-stage-codes" class="level3">
@@ -276,7 +328,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>To automatically implement these assumptions on records that do not have acceptable life stage codes, you can use the cleanData() function:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs &lt;- cleanData(bugs)  </span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>bugs_cleaned <span class="ot">=</span> <span class="fu">cleanData</span>(bugs_formatted)  </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Although bad or missing life stage codes can be changed automatically, it may still be useful to know which records were incorrect. This information can be viewed two ways:</p>
 <ol type="1">
@@ -284,11 +336,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>The cleanData() function can be run using the msgs=T argument</p></li>
 </ol>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs &lt;- cleanData(bugs, msgs=T)  </span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs$data </span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs$msg  </span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>bugs <span class="ot">&lt;-</span> <span class="fu">cleanData</span>(bugs, <span class="at">msgs=</span>T)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>bugs<span class="sc">$</span>data</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>bugs<span class="sc">$</span>msg</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>This function will return a list object with two elements, where the first element data is the original data frame with the fixedLifeStageCode column and the second element msg is a string of messages indicating which rows had bad or missing life stage codes and which values were replaced.</p>
 <p>Because this function deletes unrecognized taxa names, we strongly recommend reviewing the cleaned data for accuracy.</p>
@@ -298,28 +350,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Because the cleanData function did not completely fix the issues with LifeStageCode for the Olympic Valley data, we will use the SWAMP Vocabulary lookup list for BMI taxonomy that has FinalID-LifeStageCode combinations that the CSCI function will recognize. We will then join the LifeStageCode data in R that corresponds with each FinalID in the bugs data file.</p>
 <p>To access the lookup list, navigate to the OrganismDetailBMILookUp list here: https://swamp.waterboards.ca.gov/swamp_checker/DisplayLookUp.aspx?List=OrganismDetailBMILookUp. Click on the link to download to Excel, then find the file in your Downloads folder and open it in Excel. Rename it “bmi_lifestage_lookup_list” and save as a .csv file in your R working directory.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %&gt;%</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   select(FinalID:LifeStageCode)</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs = bugs %&gt;%</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   left_join(lookuplist)</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># # reorder Site factors so Upstream is shown first in graphs and tables</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs.df$Site = factor(bugs.df$Site, levels = c("Upstream", "Downstream"))</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="co"># #Load the lookup list into R and keep only the columns we need: </span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># lookuplist = read.csv("bmi_lifestage_lookup_list.csv") %&gt;% </span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co">#   select(FinalID:LifeStageCode) </span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs_cleaned = bugs_formatted %&gt;%</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#   left_join(lookuplist)</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="co"># # check that life stage code was added correctly</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="co"># unique(bugs_cleaned$LifeStageCode)</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># # reorder Site factors so Upstream is shown first in graphs and tables</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># bugs_cleaned$Site = factor(bugs_cleaned$Site, levels = c("Upstream", "Downstream"))</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We are going to be rewriting the LifeStageCode column from the bugs2 dataframe with new information from the lookup list, so we need to remove that column from the dataframe, then we can join the new LifeStageCode information from the lookup list file to the dataframe.</p>
-<p>bugs2 = bugs2 %&gt;%</p>
-<p>filter(FinalID != “Paramerina”) %&gt;% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it</p>
-<p>select(-LifeStageCode) %&gt;% # remove the LifeStageCode</p>
-<p>left_join(lookuplist %&gt;% # join the lookuplist life stage code data</p>
-<p>select(FinalID, LifeStageCode), # keep only the columns we need</p>
-<p>multiple = “first”) # since there are multiple LifeStageCodes that match with each FinalID, we use this to indicate we want the first LifeStageCode identified</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># load lookuplist file</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>lookuplist <span class="ot">=</span> <span class="fu">read_csv</span>(<span class="st">"data/bmi_lifestage_lookup_list.csv"</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FinalID<span class="sc">:</span>LifeStageCode)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>bugs_cleaned <span class="ot">=</span> bugs_formatted <span class="sc">%&gt;%</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">filter</span>(FinalID <span class="sc">!=</span> <span class="st">"Paramerina"</span>) <span class="sc">%&gt;%</span> <span class="co"># this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="fu">select</span>(<span class="sc">-</span>LifeStageCode) <span class="sc">%&gt;%</span> <span class="co"># remove the LifeStageCode</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">left_join</span>(lookuplist <span class="sc">%&gt;%</span> <span class="co"># join the lookuplist life stage code data</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(FinalID, LifeStageCode), <span class="co"># keep only the columns we need</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">multiple =</span> <span class="st">"first"</span>) <span class="co"># since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
 <p>Use the CSCI() function to calculate scores from the bugs and stations data:</p>
 <p>project = “Olympic_Valley_Project”</p>
 <p>report &lt;- CSCI(bugs=bugs.df, stations=stations.df)</p>
