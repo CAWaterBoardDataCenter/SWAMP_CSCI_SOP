@@ -143,15 +143,15 @@ We are going to be rewriting the LifeStageCode column from the bugs2 dataframe w
 
 ```{r}
 # load lookuplist file
-lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
-  select(FinalID:LifeStageCode)
+# lookuplist = read_csv("data/bmi_lifestage_lookup_list.csv") %>%
+#   select(FinalID:LifeStageCode)
 
-bugs_cleaned = bugs_formatted %>%
-filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
-select(-LifeStageCode) %>% # remove the LifeStageCode
-left_join(lookuplist %>% # join the lookuplist life stage code data
-  select(FinalID, LifeStageCode), # keep only the columns we need
-  multiple = "first") # since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified
+# bugs_cleaned = bugs_formatted %>%
+# filter(FinalID != "Paramerina") %>% # this FinalID is not included in the lookup list, perhaps it is a spelling or other error, so we want to remove it
+# select(-LifeStageCode) %>% # remove the LifeStageCode
+# left_join(lookuplist %>% # join the lookuplist life stage code data
+#   select(FinalID, LifeStageCode), # keep only the columns we need
+#   multiple = "first") # since there are multiple LifeStageCodes that   match with each FinalID, we use this to indicate we want the first   LifeStageCode identified
 ```
 
 Use the CSCI() function to calculate scores from the bugs and stations data:
