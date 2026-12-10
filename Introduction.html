@@ -320,8 +320,17 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/Introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/Introduction.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -346,6 +355,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>The California Stream Condition Index (CSCI) is a tool that measures the overall health of a stream by looking at benthic macroinvertebrates. Because these organisms are sensitive to changes in water quality and habitat, they provide a picture of the stream’s long-term health. Instead of relying only on water chemistry or physical measurements taken at a single point in time, the CSCI looks at the living community, which reflects the combined effects of pollution, excess sediment, nutrients, and habitat changes over time.</p>
 <p>This document is a training tool with a purpose of demonstrating how to calculate the CSCI score of two pre-selected sites as a case study example. This is a supplemental document to the CSCI Standard Operating Procedure (SOP), before attempting to use this training document please first refer to the <a href="https://drive.google.com/file/d/1ARm1kYojxlooC9wpZDAJ_BtYXioIAoXH/view">CSCI SOP.</a></p>
 <p>The two pre-selected sites for this case study are located in Olympic Valley, CA within the Washeshu Creek Watershed near Palisade Tahoe Ski Resort:&nbsp;&nbsp;</p>
@@ -373,8 +384,26 @@ ul.task-list li input[type="checkbox"] {
 <li><p><strong>Prepare Input Data</strong>&nbsp;&nbsp;</p></li>
 <li><p><strong>Calculate CSCI in R</strong>&nbsp;</p></li>
 </ol>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<ul>
+<li><strong>Section 1:</strong> process for using GIS to create the necessary base files for spatial analyses that underlie index calculations and reference site screening, including:&nbsp;&nbsp;</li>
+</ul>
+<ol type="1">
+<li><p>a <strong>“sites” file</strong> containing the latitude and longitude of stream sampling locations, and&nbsp;&nbsp;</p></li>
+<li><p>a “<strong>delineated catchments” file</strong> containing polygons that define the upstream area that drains to a given sampling location.</p></li>
+</ol>
+<ul>
+<li><strong>Section 2:</strong> process for calculating environmental predictors necessary for each of the ecological indices and for the predicted conductivity model.&nbsp;&nbsp;</li>
+</ul>
+<!-- -->
+<ul>
+<li><strong>Section 3:</strong> process and data requirements for scoring sites for the California Stream Condition Index (CSCI)</li>
+</ul>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -918,4 +947,4 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/Introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/Introduction.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/Introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/Introduction.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
