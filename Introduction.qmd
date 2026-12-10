@@ -3,6 +3,8 @@ title: "Introduction"
 format: html
 ---
 
+# Introduction 
+
 The California Stream Condition Index (CSCI) is a tool that measures the overall health of a stream by looking at benthic macroinvertebrates. Because these organisms are sensitive to changes in water quality and habitat, they provide a picture of the stream's long-term health. Instead of relying only on water chemistry or physical measurements taken at a single point in time, the CSCI looks at the living community, which reflects the combined effects of pollution, excess sediment, nutrients, and habitat changes over time.
 
 This document is a training tool with a purpose of demonstrating how to calculate the CSCI score of two pre-selected sites as a case study example. This is a supplemental document to the CSCI Standard Operating Procedure (SOP), before attempting to use this training document please first refer to the [CSCI SOP.](https://drive.google.com/file/d/1ARm1kYojxlooC9wpZDAJ_BtYXioIAoXH/view)
@@ -36,3 +38,17 @@ The two pre-selected sites for this case study are located in Olympic Valley, CA
 3.  **Prepare Input Data**  
 
 4.  **Calculate CSCI in R** 
+
+## Overview
+
+-   **Section 1:** process for using GIS to create the necessary base files for spatial analyses that underlie index calculations and reference site screening, including:  
+
+1.  a **“sites” file** containing the latitude and longitude of stream sampling locations, and  
+
+2.  a “**delineated catchments” file** containing polygons that define the upstream area that drains to a given sampling location.
+
+-   **Section 2:** process for calculating environmental predictors necessary for each of the ecological indices and for the predicted conductivity model.  
+
+<!-- -->
+
+-   **Section 3:** process and data requirements for scoring sites for the California Stream Condition Index (CSCI)
