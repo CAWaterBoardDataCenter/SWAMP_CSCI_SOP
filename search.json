@@ -20,6 +20,26 @@
     ]
   },
   {
+    "objectID": "Introduction.html#software-and-toolbox-requirements",
+    "href": "Introduction.html#software-and-toolbox-requirements",
+    "title": "Introduction",
+    "section": "Software and Toolbox Requirements",
+    "text": "Software and Toolbox Requirements\nThe following software is required to calculate indices:  \n\nArcGIS Pro 3.4.2 or higher \n\nYou will need sign into ArcGIS Pro version 3.4.2 and above to use the Indices Tool  \n\nNHDPlus HR (?)\n\n\n\nWatershed metric toolbox (link to download located below)  \n\n\n\nR Studio 1.0.136 or R 3.6.0+ (?)\n\n\nWatershed Metric Toolbox Download\nThe toolbox and the geodatabase can be downloaded from the CSU Chico Webpage ArcGIS Pro Version folder:. (Note: Download may take a significant amount of time (20+ minutes). Please plan accordingly.) \n\nThe ArcGIS Pro version folder includes:  \n\nWatershed_Metric_Resources_v*.gdb  \nWatershed Metric Toolbox v*.tbx  \n\nNOTE: version number. The most up to date version will be provided at the link above. \n\n\nSWAMP Data Warehouse Account\n\nAccess to the SWAMP Data Warehouse requires users to register for an account. If you do not already have an account or, please contact OIMA Help Desk.\n\n\nData Sources\n\nOlympic sites base file data \nWatershed Metric and Index Calculation Instructions.pdf",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "Introduction.html#create-base-file-and-output-folders",
+    "href": "Introduction.html#create-base-file-and-output-folders",
+    "title": "Introduction",
+    "section": "Create Base File and Output Folders",
+    "text": "Create Base File and Output Folders\nBefore you get started, it is recommended that a folder for all base file data is created on your desktop to store site point and catchment layers. ArcGIS Pro may try to save via OneDrive, we highly suggest re-routing to desktop.\n\nOn your desktop, create a folder named “GIS”\n\n\n\nWithin the “GIS” folder, add a subfolder named “INPUT”\n\n\n\nWithin the “INPUT” folder, add a subfolder named “Olympic_CSCI_Calc”\n\n\n\nWithin the “Olympic_CSCI_Calc” folder save the following files:\n\n\nOlympic sites data file “Olympic_sites_base_file_data(in).csv”,\nWatershed_Metric_Resources_v*.gdb,\nWatershed Metric Toolbox v*.tbx\n\n\nWithin the “Olympic_CSCI_Calc” folder, create the following two sub-folders:",
+    "crumbs": [
+      "Introduction"
+    ]
+  },
+  {
     "objectID": "calculate_csci.html",
     "href": "calculate_csci.html",
     "title": "Calculate the CSCI in R",

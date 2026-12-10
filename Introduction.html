@@ -326,6 +326,12 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#software-and-toolbox-requirements" id="toc-software-and-toolbox-requirements" class="nav-link" data-scroll-target="#software-and-toolbox-requirements">Software and Toolbox Requirements</a>
+  <ul class="collapse">
+  <li><a href="#watershed-metric-toolbox-download" id="toc-watershed-metric-toolbox-download" class="nav-link" data-scroll-target="#watershed-metric-toolbox-download">Watershed Metric Toolbox Download</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  </ul></li>
+  <li><a href="#create-base-file-and-output-folders" id="toc-create-base-file-and-output-folders" class="nav-link" data-scroll-target="#create-base-file-and-output-folders">Create Base File and Output Folders</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/edit/main/Introduction.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/blob/main/Introduction.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/CAWaterBoardDataCenter/SWAMP_CSCI_SOP/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -395,6 +401,75 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li><strong>Section 3:</strong> process and data requirements for scoring sites for the California Stream Condition Index (CSCI)</li>
 </ul>
+</section>
+<section id="software-and-toolbox-requirements" class="level2">
+<h2 class="anchored" data-anchor-id="software-and-toolbox-requirements">Software and Toolbox Requirements</h2>
+<p>The following software is required to calculate indices:&nbsp;&nbsp;</p>
+<ul>
+<li><p>ArcGIS Pro 3.4.2 or higher&nbsp;</p>
+<ul>
+<li>You will need sign into ArcGIS Pro version 3.4.2 and above to use the Indices Tool&nbsp;&nbsp;</li>
+</ul></li>
+<li><p>NHDPlus HR&nbsp;(?)</p></li>
+</ul>
+<!-- -->
+<ul>
+<li>Watershed metric toolbox (link to download located below)&nbsp;&nbsp;</li>
+</ul>
+<!-- -->
+<ul>
+<li>R Studio 1.0.136 or R 3.6.0+&nbsp;(?)</li>
+</ul>
+<section id="watershed-metric-toolbox-download" class="level3">
+<h3 class="anchored" data-anchor-id="watershed-metric-toolbox-download">Watershed Metric Toolbox Download</h3>
+<p>The toolbox and the geodatabase can be downloaded from the <a href="https://csuchico.app.box.com/v/CSCI-Data-Tools">CSU Chico Webpage ArcGIS Pro Version folder:</a>. (Note: Download may take a significant amount of time (20+ minutes). Please plan accordingly.)&nbsp;</p>
+<ul>
+<li><p>The <strong>ArcGIS Pro version folder</strong> includes:&nbsp;&nbsp;</p>
+<ul>
+<li><p>Watershed_Metric_Resources_v*.gdb&nbsp;&nbsp;</p></li>
+<li><p>Watershed Metric Toolbox v*.tbx&nbsp;&nbsp;</p>
+<ul>
+<li>NOTE: version number. The most up to date version will be provided at the link above.&nbsp;</li>
+</ul></li>
+</ul>
+<h3 id="swamp-data-warehouse-account" class="anchored">SWAMP Data Warehouse Account</h3></li>
+</ul>
+<p>Access to the SWAMP Data Warehouse requires users to register for an account. If you do not already have an account or, please contact <a href="mailto:OIMA-Helpdesk@waterboards.ca.gov">OIMA Help Desk.</a></p>
+</section>
+<section id="data-sources" class="level3">
+<h3 class="anchored" data-anchor-id="data-sources">Data Sources</h3>
+<ul>
+<li><p><a href="https://docs.google.com/spreadsheets/d/1tO9Wx7apga1zzh4yJcqliSvhQi-CyeXrpvu6Y5Ko0Ok/edit?usp=sharing">Olympic sites base file data</a>&nbsp;</p></li>
+<li><p><a href="https://drive.google.com/file/d/1ARm1kYojxlooC9wpZDAJ_BtYXioIAoXH/view?usp=drive_link">Watershed Metric and Index Calculation Instructions.pdf</a>&nbsp;</p></li>
+</ul>
+</section>
+</section>
+<section id="create-base-file-and-output-folders" class="level2">
+<h2 class="anchored" data-anchor-id="create-base-file-and-output-folders">Create Base File and Output Folders</h2>
+<p>Before you get started, it is recommended that a folder for all base file data is created on your <strong>desktop</strong> to store site point and catchment layers. ArcGIS Pro may try to save via OneDrive, <strong>we highly suggest re-routing to desktop</strong>.</p>
+<ol type="1">
+<li>On your desktop, create a folder named “GIS”</li>
+</ol>
+<!-- -->
+<ol start="2" type="1">
+<li>Within the “GIS” folder, add a subfolder named “INPUT”</li>
+</ol>
+<!-- -->
+<ol start="3" type="1">
+<li>Within the “INPUT” folder, add a subfolder named “Olympic_CSCI_Calc”</li>
+</ol>
+<!-- -->
+<ol start="4" type="1">
+<li>Within the “Olympic_CSCI_Calc” folder save the following files:</li>
+</ol>
+<ul>
+<li><p>Olympic sites data file “<a href="https://docs.google.com/spreadsheets/d/1tO9Wx7apga1zzh4yJcqliSvhQi-CyeXrpvu6Y5Ko0Ok/edit?usp=drive_link">Olympic_sites_base_file_data(in).csv</a>”,</p></li>
+<li><p>Watershed_Metric_Resources_v*.gdb,</p></li>
+<li><p>Watershed Metric Toolbox v*.tbx</p></li>
+</ul>
+<ol start="5" type="1">
+<li>Within the “Olympic_CSCI_Calc” folder, create the following two sub-folders:</li>
+</ol>
 
 
 </section>
