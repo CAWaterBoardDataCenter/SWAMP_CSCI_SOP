@@ -50,3 +50,69 @@ The two pre-selected sites for this case study are located in Olympic Valley, CA
 <!-- -->
 
 -   **Section 3:** process and data requirements for scoring sites for the California Stream Condition Index (CSCI)
+
+## Software and Toolbox Requirements
+
+The following software is required to calculate indices:  
+
+-   ArcGIS Pro 3.4.2 or higher 
+
+    -   You will need sign into ArcGIS Pro version 3.4.2 and above to use the Indices Tool  
+
+-   NHDPlus HR (?)
+
+<!-- -->
+
+-   Watershed metric toolbox (link to download located below)  
+
+<!-- -->
+
+-   R Studio 1.0.136 or R 3.6.0+ (?)
+
+### Watershed Metric Toolbox Download
+
+The toolbox and the geodatabase can be downloaded from the [CSU Chico Webpage ArcGIS Pro Version folder:](https://csuchico.app.box.com/v/CSCI-Data-Tools). (Note: Download may take a significant amount of time (20+ minutes). Please plan accordingly.) 
+
+-   The **ArcGIS Pro version folder** includes:  
+
+    -   Watershed_Metric_Resources_v\*.gdb  
+
+    -   Watershed Metric Toolbox v\*.tbx  
+
+        -   NOTE: version number. The most up to date version will be provided at the link above. 
+
+    ### SWAMP Data Warehouse Account
+
+Access to the SWAMP Data Warehouse requires users to register for an account. If you do not already have an account or, please contact [OIMA Help Desk.](mailto:OIMA-Helpdesk@waterboards.ca.gov)
+
+### Data Sources
+
+-   [Olympic sites base file data](https://docs.google.com/spreadsheets/d/1tO9Wx7apga1zzh4yJcqliSvhQi-CyeXrpvu6Y5Ko0Ok/edit?usp=sharing) 
+
+-   [Watershed Metric and Index Calculation Instructions.pdf](https://drive.google.com/file/d/1ARm1kYojxlooC9wpZDAJ_BtYXioIAoXH/view?usp=drive_link) 
+
+## Create Base File and Output Folders
+
+Before you get started, it is recommended that a folder for all base file data is created on your **desktop** to store site point and catchment layers. ArcGIS Pro may try to save via OneDrive, **we highly suggest re-routing to desktop**.
+
+1.  On your desktop, create a folder named “GIS”
+
+<!-- -->
+
+2.  Within the “GIS” folder, add a subfolder named “INPUT”
+
+<!-- -->
+
+3.  Within the “INPUT” folder, add a subfolder named “Olympic_CSCI_Calc”
+
+<!-- -->
+
+4.  Within the “Olympic_CSCI_Calc” folder save the following files:
+
+-   Olympic sites data file “[Olympic_sites_base_file_data(in).csv](https://docs.google.com/spreadsheets/d/1tO9Wx7apga1zzh4yJcqliSvhQi-CyeXrpvu6Y5Ko0Ok/edit?usp=drive_link)”,
+
+-   Watershed_Metric_Resources_v\*.gdb,
+
+-   Watershed Metric Toolbox v\*.tbx
+
+5.  Within the “Olympic_CSCI_Calc” folder, create the following two sub-folders:
