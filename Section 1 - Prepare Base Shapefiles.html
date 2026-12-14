@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fbd317bbf929398de980fdc7e1bbc2aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6ea18346801aebb1fca8f586b79c00de.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-fbd317bbf929398de980fdc7e1bbc2aa.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a9d423cace096f6e4f2c64c650469abe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-1224da44073291e00f802e3fcb6fbbca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a9d423cace096f6e4f2c64c650469abe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -305,6 +305,12 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./Section 1 - Prepare Base Shapefiles" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Section 1 - Prepare Base Shapefiles</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./clean_ceden_data.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Clean CEDEN data</span></a>
   </div>
@@ -350,7 +356,8 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Create Sites Base File</strong></p>
 <p>Prepare sites base file with the following fields (columns): StationCod, TargetLatitude, and TargetLongitude. (Note: The Olympic sites base file is pre-formatted and ready to use) 1. Unique site identifiers (station codes field should be StationCod) 2. Coordinates in decimal degrees (Latitude and longitude field names should be: TargetLatitude and TargetLongitude)</p>
 <p><em>Insert image: CSCI_SOP_S1F1</em></p>
-<p><strong>Create a new project in ArcGIS Pro</strong> The steps below detail the process to create a new project and load your data into ArcGIS Pro so that you can create the base shapefiles (sites file and delineated catchment file).</p>
+<p><strong>Create a new project in ArcGIS Pro</strong></p>
+<p>The steps below detail the process to create a new project and load your data into ArcGIS Pro so that you can create the base shapefiles (sites file and delineated catchment file).</p>
 <ol type="1">
 <li><p>Open ArcGIS Pro and create a New Project by clicking on Map <em>Insert image: CSCI_SOP_S1F2</em></p></li>
 <li><p>In the pop-up window name your new project “Olympic_Sites_CSCI” and save your project to the default or preferred location (“Olympic_CSCI_Calc”) folder on your desktop.</p></li>
@@ -361,12 +368,22 @@ ul.task-list li input[type="checkbox"] {
 <p><em>Insert image: CSCI_SOP_S1F3</em></p>
 <ul>
 <li><p>In the “New Project Location” window, select “Computer”. Navigate to the “Olympic_Sites_CSCI” folder. -<em>Combined instructions: Navigate to following directory:</em> “GIS” -&gt; “INPUT” -&gt; “Olympic_Sites_CSCI”</p></li>
-<li><p>First, navigate to the “GIS” folder <em>Insert image: CSCI_SOP_S1F4</em></p></li>
-<li><p>Open the “INPUT” subfolder <em>Insert image: CSCI_SOP_S1F5</em></p></li>
-<li><p>Open the “Olympic_Sites_CSCI” folder <em>Insert image: CSCI_SOP_S1F6</em></p></li>
-<li><p>Click “OK” to set the project location <em>Insert image: CSCI_SOP_S1F7</em></p></li>
+<li><p>First, navigate to the “GIS” folder</p></li>
 </ul>
-<p><strong><em>Create a new project in ArcGIS Pro</em></strong></p>
+<p><em>Insert image: CSCI_SOP_S1F4</em></p>
+<ul>
+<li>Open the “INPUT” subfolder</li>
+</ul>
+<p><em>Insert image: CSCI_SOP_S1F5</em></p>
+<ul>
+<li>Open the “Olympic_Sites_CSCI” folder</li>
+</ul>
+<p><em>Insert image: CSCI_SOP_S1F6</em></p>
+<ul>
+<li>Click “OK” to set the project location</li>
+</ul>
+<p><em>Insert image: CSCI_SOP_S1F7</em></p>
+<p><strong>Create a new project in ArcGIS Pro</strong></p>
 <p>Follow the steps below to connect your working folder (“Olympic_Sites_CSCI”) to your ArcGIS Pro project. This will allow you to easily access the toolbox, geodatabase, and other files needed for the CSCI calculations.</p>
 <ol type="1">
 <li>Open the “Catalog” pane by clicking the “View” tab on the ribbon and selecting “Catalog Pane” to open it, if it is not already visible.</li>
