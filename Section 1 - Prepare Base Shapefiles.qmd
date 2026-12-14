@@ -1,0 +1,44 @@
+---
+title: "Section 1 - Prepare Base Shapefiles"
+editor: visual
+---
+
+**Objective:** (1) Generate spatial files for stream sampling locations and (2) delineate catchments. 
+
+**Create Sites Base File** 
+
+Prepare sites base file with the following fields (columns): StationCod, TargetLatitude, and TargetLongitude. (Note: The Olympic sites base file is pre-formatted and ready to use) 1. Unique site identifiers (station codes field should be StationCod) 2. Coordinates in decimal degrees (Latitude and longitude field names should be: TargetLatitude and TargetLongitude) 
+
+*Insert image: CSCI_SOP_S1F1* 
+
+**Create a new project in ArcGIS Pro** The steps below detail the process to create a new project and load your data into ArcGIS Pro so that you can create the base shapefiles (sites file and delineated catchment file). 
+
+1. Open ArcGIS Pro and create a New Project by clicking on Map 
+*Insert image: CSCI_SOP_S1F2* 
+
+2. In the pop-up window name your new project “Olympic_Sites_CSCI” and save your project to the default or preferred location (“Olympic_CSCI_Calc”) folder on your desktop. 
+
+  - In the new project window, click the yellow folder icon next to the “Location” drop down menu to browse to your preferred folder (“Olympic_CSCI_Calc”). 
+  
+  *Insert image: CSCI_SOP_S1F3* 
+  
+  - In the “New Project Location” window, select “Computer”. Navigate to the “Olympic_Sites_CSCI” folder. 
+  -*Combined instructions: Navigate to following directory:* “GIS” -\> “INPUT” -\> “Olympic_Sites_CSCI” 
+  
+  - First, navigate to the "GIS" folder 
+  *Insert image: CSCI_SOP_S1F4* 
+  
+  - Open the "INPUT" subfolder 
+  *Insert image: CSCI_SOP_S1F5* 
+  
+  - Open the “Olympic_Sites_CSCI” folder 
+  *Insert image: CSCI_SOP_S1F6* 
+  
+  - Click “OK” to set the project location 
+  *Insert image: CSCI_SOP_S1F7*
+
+***Create a new project in ArcGIS Pro*** 
+
+Follow the steps below to connect your working folder (“Olympic_Sites_CSCI”) to your ArcGIS Pro project. This will allow you to easily access the toolbox, geodatabase, and other files needed for the CSCI calculations. 
+
+1. Open the “Catalog” pane by clicking the “View” tab on the ribbon and selecting “Catalog Pane” to open it, if it is not already visible.
