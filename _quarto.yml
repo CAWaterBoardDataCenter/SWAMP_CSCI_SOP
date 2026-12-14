@@ -17,6 +17,8 @@ website:
         text: Home
       - href: Introduction.qmd
         text: Introduction
+      - href: Section 1 - Prepare Base Shapefiles
+        text: Section 1 - Prepare Base Shapefiles
       - href: clean_ceden_data.qmd
         text: Clean CEDEN data
       - href: calculate_csci.qmd
